@@ -8,14 +8,9 @@ AsiNO explores a complementary principle for neural operator design: learning fr
 
 **AsiNO** derives the spectral convolution for channel $c$ and harmonic degree $\ell$ as
 
-$g=\mathcal{F}_{\mathbb S^2}^{-1}
-\left[
-\mathcal{F}_{\mathbb S^2}[f]
-\cdot a_\theta(c,\ell)
-\cdot P_\ell(\mathbf n\cdot\mathbf d_\theta(c))
-\right],$
+$g=\mathcal{F}_{\mathbb{S^2}}^{-1} [ \mathcal{F}_{\mathbb{S^2}}[f] \cdot a_\theta(c,\ell) \cdot P_\ell(\mathbf n \cdot \mathbf{d_\theta(c)}) ],$
 
-where, $\mathbf d_\theta(c)$ is a learnable latent axis, $\mathbf n$ is the reference north pole, and $a_\theta(c,\ell)$ controls the spectral response strength. Sharing a latent axis across harmonic degrees provides a structured physical prior while avoiding dense channel-to-channel spectral transformations.
+where $\mathbf d_\theta(c)$ is a learnable latent axis, $\mathbf n$ is the reference north pole, and $a_\theta(c,\ell)$ controls the spectral response strength. Sharing a latent axis across harmonic degrees provides a structured physical prior while avoiding dense channel-to-channel spectral transformations.
 
 - **AsiNO operator:** Axisymmetry-informed, channel-wise spectral learning derived from a physically structured Green's response.
 - **AsiNO network:** Integrates the derived operator into a standard spherical encoder–operator–decoder architecture. Extends the operator to a multi-scale U-shaped architecture with configurable depth on Weather Forecasting.
