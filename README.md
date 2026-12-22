@@ -6,15 +6,19 @@ This repository contains the official implementation of **Axisymmetry-informed N
 
 AsiNO explores a complementary principle for neural operator design: learning from the physical response structure of a system, rather than relying solely on global group symmetries. Starting from an axisymmetric Green's function, AsiNO derives a structured spherical spectral convolution governed by a preferred response axis and Legendre polynomials.
 
-**AsiNO convolution** parameterizes the spectral kernel for channel $c$ and harmonic degree $\ell$ as
+**AsiNO** derives the spectral convolution for channel $c$ and harmonic degree $\ell$ as
 
-$\kappa^A_\theta(c,\ell)=a_\theta(c,\ell)P_\ell(\mathbf n\cdot\mathbf d_\theta(c)).$
+$g=\mathcal{F}_{\mathbb S^2}^{-1}
+\left[
+\mathcal{F}_{\mathbb S^2}[f]
+\cdot a_\theta(c,\ell)
+\cdot P_\ell(\mathbf n\cdot\mathbf d_\theta(c))
+\right],$
 
-Here, $\mathbf d_\theta(c)$ is a learnable latent axis, $\mathbf n$ is the reference north pole, and $a_\theta(c,\ell)$ controls the spectral response strength. Sharing a latent axis across harmonic degrees provides a structured physical prior while avoiding dense channel-to-channel spectral transformations.
+where, $\mathbf d_\theta(c)$ is a learnable latent axis, $\mathbf n$ is the reference north pole, and $a_\theta(c,\ell)$ controls the spectral response strength. Sharing a latent axis across harmonic degrees provides a structured physical prior while avoiding dense channel-to-channel spectral transformations.
 
-- **AsiNO convolution:** Axisymmetry-informed, channel-wise spectral learning derived from a physically structured Green's response.
-- **AsiNO network:** Integrates the derived convolution into a standard spherical encoder–operator–decoder architecture.
-- **Hierarchical AsiNO:** Extends the convolution to a multi-resolution U-shaped architecture with configurable depth.
+- **AsiNO operator:** Axisymmetry-informed, channel-wise spectral learning derived from a physically structured Green's response.
+- **AsiNO network:** Integrates the derived operator into a standard spherical encoder–operator–decoder architecture. Extends the operator to a multi-scale U-shaped architecture with configurable depth on Weather Forecasting.
 
 ![AsiNO theoretical framework and network architecture](assets/asino_overview.png)
 
@@ -31,13 +35,13 @@ AsiNO/
 │       ├── asino.py              # AsiNO network and operator blocks
 │       └── _layers.py            # AsiNO spectral convolution
 ├── SWE/
-│   ├── models/                   # Standard AsiNO and SWE solver
+│   ├── models/                   # AsiNO and SWE solver
 │   └── train_swe.py              # Spherical shallow water experiments
 ├── WB/
-│   ├── models/                   # Hierarchical AsiNO
+│   ├── models/                   # AsiNO
 │   ├── configs/AsiNO.yaml        # Weather forecasting configuration
-│   ├── global_forecast/          # Training and evaluation scripts
-│   └── requirements.txt
+│   └── global_forecast/         # Training and evaluation scripts
+│
 └── README.md
 ```
 
