@@ -8,7 +8,14 @@ AsiNO explores a complementary principle for neural operator design: learning fr
 
 **AsiNO** derives the spectral convolution for channel $c$ and harmonic degree $\ell$ as
 
-$g=\mathcal{F}_{\mathbb{S^2}}^{-1} [ \mathcal{F}_{\mathbb{S^2}}[f] \cdot a_\theta(c,\ell) \cdot P_\ell(\mathbf n \cdot \mathbf{d_\theta(c)}) ],$
+$$
+g=\mathcal{F}_{\mathbb{S}^2}^{-1}
+\left[
+\mathcal{F}_{\mathbb{S}^2}[f]
+\cdot a_\theta(c,\ell)
+\cdot P_\ell(\mathbf{n}\cdot\mathbf{d}_\theta(c))
+\right],
+$$
 
 where $\mathbf d_\theta(c)$ is a learnable latent axis, $\mathbf n$ is the reference north pole, and $a_\theta(c,\ell)$ controls the spectral response strength. Sharing a latent axis across harmonic degrees provides a structured physical prior while avoiding dense channel-to-channel spectral transformations.
 
